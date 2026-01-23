@@ -11,7 +11,7 @@ class MessageModel extends MessageEntity {
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
     return MessageModel(
-      id: json['id'] ?? DateTime.now().millisecondsSinceEpoch.toString(),
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
       text: json['response'] ?? json['message'] ?? '',
       type: MessageType.bot,
       timestamp: DateTime.now(),

@@ -35,9 +35,12 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
           'Gagal mengirim pesan. Status: ${response.statusCode}',
         );
       }
+    } on ServerException {
+      rethrow;
     } catch (e) {
-      if (e is ServerException) rethrow;
-      throw NetworkException('Tidak dapat terhubung ke server');
+      throw NetworkException(
+        'Tidak dapat terhubung ke server: ${e.toString()}',
+      );
     }
   }
 }

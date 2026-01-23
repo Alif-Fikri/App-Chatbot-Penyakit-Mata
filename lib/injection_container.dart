@@ -32,9 +32,11 @@ Future<void> init() async {
     () => ChatRepositoryImpl(remoteDataSource: sl(), localDataSource: sl()),
   );
 
+  // PRODUCTION: ChatRemoteDataSourceImpl untuk koneksi ke backend
+  // DEVELOPMENT: ChatMockDataSourceImpl untuk testing tanpa backend
   sl.registerLazySingleton<ChatRemoteDataSource>(
-    () => ChatMockDataSourceImpl(),
-    // () => ChatRemoteDataSourceImpl(client: sl()), // Untuk production
+    () => ChatRemoteDataSourceImpl(client: sl()), // Real API (Production)
+    // () => ChatMockDataSourceImpl(), // Mock (Development)
   );
 
   sl.registerLazySingleton<ChatLocalDataSource>(

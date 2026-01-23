@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../bloc/chat_bloc.dart';
 
 class WelcomeMessage extends StatelessWidget {
   const WelcomeMessage({super.key});
@@ -65,6 +67,8 @@ class WelcomeMessage extends StatelessWidget {
         return ActionChip(
           label: Text(suggestion),
           onPressed: () {
+            // Kirim pesan saat chip diklik
+            context.read<ChatBloc>().add(SendMessageEvent(suggestion));
           },
           backgroundColor: Colors.grey[100],
           labelStyle: TextStyle(
